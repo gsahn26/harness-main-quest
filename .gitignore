@@ -1,0 +1,6 @@
+_workspace/*
+!_workspace/.gitkeep
+.DS_Store
+.env*
+.venv/
+out/

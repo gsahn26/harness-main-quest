@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘의 IT 뉴스 쇼츠 — 하네스 메인퀘스트</title>
+<meta name="description" content="오늘의 IT 기사 1개를 파이프라인 → 전문가 풀 → 생성·검증 3단계 에이전트 하네스로 45초 세로 쇼츠로 만든 결과">
+<style>
+  :root {
+    --bg: #0e1226; --panel: #171c36; --line: #2a3156; --text: #eef0f6; --muted: #a0a8be;
+    --accent: #00d6aa; --warn: #ffcc66;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 20px 80px; }
+  header .kicker { color: var(--accent); font-weight: 700; letter-spacing: .02em; }
+  h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.25; margin: 6px 0 10px; }
+  h2 { font-size: 22px; margin: 56px 0 16px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .lead { color: var(--muted); max-width: 720px; }
+  .hero { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 32px; margin-top: 28px; align-items: start; }
+  video { width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; background: #000; display: block; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .panel + .panel { margin-top: 14px; }
+  .label { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .desc { white-space: pre-line; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .meta li { border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--text); font-weight: 600; }
+  .pipeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .stage { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; position: relative; }
+  .stage .n { color: var(--accent); font-weight: 800; font-size: 13px; }
+  .stage h3 { margin: 2px 0 8px; font-size: 18px; }
+  .stage p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: #0f2f2b; color: var(--accent); border: 1px solid #12544a; }
+  .chip.off { background: transparent; color: var(--muted); border-color: var(--line); text-decoration: line-through; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .cards img { width: 100%; border-radius: 12px; border: 1px solid var(--line); display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .ok { color: var(--accent); font-weight: 700; }
+  .minor { color: var(--warn); font-weight: 700; }
+  footer { margin-top: 64px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero video { max-width: 340px; margin: 0 auto; }
+    .pipeline { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">하네스 메인퀘스트 · 오늘의 IT 뉴스 쇼츠</div>
+    <h1>기사 1개가 45초 쇼츠가 되기까지</h1>
+    <p class="lead">오늘(2026-12-14) 발행된 IT 기사를 에이전트 8명으로 구성한 하네스가 수집하고, 사실을 확인하고, 세로 영상으로 만든 뒤 검증까지 했습니다. 사람이 한 일은 주제와 목소리를 고른 것뿐입니다.</p>
+  </header>
+
+  <section class="hero">
+    <video controls playsinline preload="metadata" poster="media/2026-12-14-poster.png">
+      <source src="media/2026-12-14.mp4" type="video/mp4">
+      브라우저가 영상을 재생하지 못합니다. <a href="media/2026-12-14.mp4">mp4 내려받기</a>
+    </video>
+    <div>
+      <div class="panel">
+        <p class="label">제목</p>
+        <p style="margin:0;font-size:20px;font-weight:700">전 국민 무료 국산 AI '모두의 AI' 오늘 공개</p>
+      </div>
+      <div class="panel">
+        <p class="label">설명란</p>
+        <p class="desc">SK텔레콤·KT·카카오가 각각 이끄는 세 연합이 만든 무료 국산 AI 서비스 '모두의 AI'가 오늘 공개되고, 내일 정식 출시됩니다. 보도에 따르면 올해 공공서비스 31개를 담고, 내년에는 예산 2,500억 원 중 1,700억 원을 연산 자원 임차에 쓸 계획입니다. 정부는 2027년 이후 1인 1 AI 에이전트를 목표로 합니다.
+
+출처: OBC 더원방송 <a href="https://www.theonetv.kr/news/articleView.html?idxno=257521" rel="noopener">기사 원문</a>
+※ 기사 내용을 요약했으며, 음성은 AI 합성 음성입니다.</p>
+      </div>
+      <div class="panel">
+        <ul class="meta">
+          <li>길이 <b>44.8초</b></li>
+          <li><b>1080×1920</b> · 30fps</li>
+          <li>장면 <b>7</b> · 자막 <b>10</b></li>
+          <li>음성 <b>macOS Suhyun</b></li>
+          <li>검증 <b class="ok">1회차 합격</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <h2>하네스 구조: 3단계 복합 패턴</h2>
+  <div class="pipeline">
+    <div class="stage">
+      <div class="n">1단계 · 파이프라인</div>
+      <h3>수집 → 사실 추출 → 분류</h3>
+      <p>오늘 날짜 IT 기사를 찾아 1개를 고르고, 원문에서 사실 10개를 근거 구절과 함께 뽑은 뒤 어떤 전문가가 필요한지 분류합니다.</p>
+      <div class="chips"><span class="chip">news-collector</span><span class="chip">fact-analyst</span></div>
+    </div>
+    <div class="stage">
+      <div class="n">2단계 · 전문가 풀</div>
+      <h3>필요한 전문가만 호출</h3>
+      <p>수치가 많아 숫자 전문가, 용어가 있어 용어 전문가를 불렀습니다. 정부 사업 소개라 민감 이슈 검토자는 부르지 않았습니다.</p>
+      <div class="chips"><span class="chip">script-writer</span><span class="chip">number-visualizer</span><span class="chip">term-explainer</span><span class="chip off">sensitivity-reviewer</span></div>
+    </div>
+    <div class="stage">
+      <div class="n">3단계 · 생성·검증</div>
+      <h3>제작자 ⇄ 검증자 (최대 3회)</h3>
+      <p>제작자가 카드·음성·영상을 만들고, 다른 에이전트인 검증자가 원문을 다시 열어 사실·형식·저작권을 판정합니다.</p>
+      <div class="chips"><span class="chip">shorts-producer</span><span class="chip">shorts-verifier</span></div>
+    </div>
+  </div>
+
+  <h2>장면 카드</h2>
+  <div class="cards">
+    <img src="media/card-003.png" alt="108일 — 사업자 선정부터 서비스 공개까지" loading="lazy">
+    <img src="media/card-008.png" alt="1,700억 원 — 내년 예산 중 GPU 등 연산 자원 임차비" loading="lazy">
+    <img src="media/card-009.png" alt="500만 명 — 컨소시엄 한 곳당 연내 월 이용자 목표" loading="lazy">
+    <img src="media/card-010.png" alt="AI 에이전트 용어 카드" loading="lazy">
+  </div>
+
+  <h2>검증 결과</h2>
+  <p class="lead">검증자는 원문 기사를 직접 열어 사실 10개를 모두 대조했습니다. 치명적·중요 지적 없이 합격했고, 다음 편에서 반영할 사소한 지적 3개를 남겼습니다.</p>
+  <table>
+    <thead><tr><th>항목</th><th>결과</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>사실 대조</td><td class="ok">통과</td><td>날짜·수치·서비스명 10개 일치. '올해/내년', '컨소시엄마다' 구분 정확</td></tr>
+      <tr><td>형식</td><td class="ok">통과</td><td>60초 이하, 세로 1080×1920, 음성 포함, 카드 글자 잘림 없음</td></tr>
+      <tr><td>저작권·정책</td><td class="ok">통과</td><td>기사 문장 복사 없음, 언론사 사진 미사용, 출처·AI 음성 고지</td></tr>
+      <tr><td>A3 출처 표시</td><td class="minor">minor</td><td>단일 출처 수치에 '보도에 따르면'이 4장면에만 있음 → 5장면에도 표시</td></tr>
+      <tr><td>A3 표현</td><td class="minor">minor</td><td>'최신 AI 칩'의 '최신'은 기사에 없는 수식어 → 'AI 계산용 칩'</td></tr>
+      <tr><td>B2 화면·음성</td><td class="minor">minor</td><td>'올해 칩 512개'를 말할 때 '내년 1,700억 원' 카드가 표시됨 → 별도 카드</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    <p>만든 방법: Claude Code + <a href="https://github.com/revfactory/harness" rel="noopener">revfactory/harness</a> v2 메타스킬(Apache-2.0). 렌더는 macOS <code>say</code> + Pillow + ffmpeg.<br>
+    코드: <a href="https://github.com/gsahn26/harness-main-quest">github.com/gsahn26/harness-main-quest</a></p>
+  </footer>
+</div>
+</body>
+</html>
