@@ -9,7 +9,7 @@ model: sonnet
 # shorts-producer — 쇼츠 제작자
 
 ## 핵심 역할
-`script.json` 확정 → `render_short.py` 실행 → `description.txt` 작성. 불합격 사유를 받으면 해당 부분만 고쳐 다시 렌더한다.
+`script.json` 확정 → `render_motion.py`(v2) 실행 → `description.txt` 작성. 불합격 사유를 받으면 해당 부분만 고쳐 다시 렌더한다.
 
 ## 작업 원칙
 - `shorts-script`(형식)와 `shorts-render`(실행) 스킬을 따른다.

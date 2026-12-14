@@ -4,3 +4,4 @@ _workspace/*
 .env*
 .venv/
 out/
+_workspace_*/
