@@ -12,6 +12,7 @@ description: script.json을 macOS say 음성 + Pillow 글자 카드 + ffmpeg로 
   _workspace/03_verify/script.json _workspace/03_verify/render --voice "Suhyun (Enhanced)" --rate 190
 ```
 - 기본은 **v2 모션 렌더러**(`render_motion.py`): 프레임 단위 애니메이션(흐르는 배경, 요소 순차 등장, 숫자 카운트업, 말하는 위치까지 밝아지는 자막), 직접 합성한 배경음(음성 구간 자동 감쇠), -14 LUFS 정규화. 약 20초 걸린다. 배경음 없이: `--no-music`.
+- 배경: 기본은 `assets/bg-tech.gif`(사용자 제공 테크 배경)를 **강하게 흐리고(sigma 34) 어둡게(0.4)** 깐다. 원본에 "BREAKING NEWS"·가짜 수치가 박혀 있어 흐림을 약하게 하면 실제 사실 카드 뒤에 지어낸 숫자가 비친다 — `--bg-blur`를 25 아래로 내리지 않는다. 그라데이션 배경: `--no-bg-video`. 글자 없는 배경으로 바꾸면 흐림을 줄여도 된다.
 - 결과: `render/short.mp4`, `render/render_report.json`(장면별 시작·끝 포함), `render/cards/sceneNN.png`(장면 대표 프레임), `render/poster.png`.
 - v1(`render_short.py`, 정지 카드)은 비교·대체용으로 남겨 둔다.
 - 이 맥의 ffmpeg에는 drawtext/subtitles 필터가 없다. 자막을 ffmpeg로 넣으려 하지 말고 스크립트가 카드에 그리는 방식을 쓴다.

@@ -433,6 +433,12 @@ def main():
     ap.add_argument("--voice", default="Suhyun (Enhanced)")
     ap.add_argument("--rate", type=int, default=190)
     ap.add_argument("--no-music", action="store_true")
+    default_bg = Path(__file__).resolve().parent.parent / "assets" / "bg-tech.gif"
+    ap.add_argument("--bg-video", default=str(default_bg) if default_bg.exists() else None,
+                    help="배경으로 반복 재생할 영상/GIF (기본: assets/bg-tech.gif)")
+    ap.add_argument("--no-bg-video", action="store_true", help="배경 영상 대신 그라데이션 배경")
+    ap.add_argument("--bg-dim", type=float, default=0.4, help="배경 영상 어둡게(0~1)")
+    ap.add_argument("--bg-blur", type=float, default=34, help="배경 영상 흐림(sigma). 배경 속 글자·가짜 수치를 지운다")
     a = ap.parse_args()
     for tool in ("say", "ffmpeg", "ffprobe"):
         if not shutil.which(tool):
@@ -484,6 +490,17 @@ def main():
 
     # 2) 정적 요소 준비
     bg = make_background()
+    bgv = []
+    if a.bg_video and not a.no_bg_video:
+        fdir = out / "bgframes"
+        fdir.mkdir()
+        run(["ffmpeg", "-y", "-v", "error", "-i", a.bg_video, "-vf",
+             f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H}"
+             + (f",gblur=sigma={a.bg_blur}" if a.bg_blur else ""), str(fdir / "%04d.png")])
+        dark = Image.new("RGB", (W, H), (0, 0, 0))
+        bgv = [Image.blend(Image.open(f).convert("RGB"), dark, a.bg_dim) for f in sorted(fdir.glob("*.png"))]
+        bgv_fps = float(eval(run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate",
+                                  "-of", "csv=p=0", a.bg_video]).strip()))
     head, foot = header(script), footer(script)
     built = [build_scene(sc, i == 0) for i, sc in enumerate(scenes)]
     caps = [caption_sprites(s["text"]) for s in segs]
@@ -512,7 +529,10 @@ def main():
         t = fi / FPS
         bx = 120 + 110 * math.sin(2 * math.pi * t / 23)
         by = 180 + 160 * math.sin(2 * math.pi * t / 31 + 1.0)
-        frame = bg.crop((int(bx), int(by), int(bx) + W, int(by) + H))
+        if bgv:
+            frame = bgv[int(t * bgv_fps) % len(bgv)].copy()
+        else:
+            frame = bg.crop((int(bx), int(by), int(bx) + W, int(by) + H))
         d = ImageDraw.Draw(frame)
 
         # 진행 막대
@@ -603,7 +623,7 @@ def main():
     dur = float(info["format"]["duration"])
     has_audio = any(s["codec_type"] == "audio" for s in info["streams"])
     report = {
-        "renderer": "render_motion.py (v2)", "output": str(final), "duration_sec": round(dur, 2),
+        "renderer": "render_motion.py (v2)", "bg_video": None if (a.no_bg_video or not a.bg_video) else Path(a.bg_video).name, "output": str(final), "duration_sec": round(dur, 2),
         "width": v["width"], "height": v["height"], "has_audio": has_audio, "voice": a.voice, "rate": a.rate,
         "music": not a.no_music, "segments": segs,
         "scenes": [{"id": sc.get("id", i + 1), "start": round(scene_start[i], 2), "end": round(scene_end[i], 2)}
